@@ -11,11 +11,17 @@ import CoreData
 @main
 struct PortfolioAIApp: App {
     let persistenceController = PersistenceController.shared
+    @StateObject private var authService = AuthService.shared
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
-                .environment(\.managedObjectContext, persistenceController.container.viewContext)
+            if authService.isAuthenticated {
+                MainTabView()
+                    .environment(\.managedObjectContext, persistenceController.container.viewContext)
+            } else {
+                AuthView()
+                    .environment(\.managedObjectContext, persistenceController.container.viewContext)
+            }
         }
     }
 }
